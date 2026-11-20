@@ -91,6 +91,64 @@
     linksEl.addEventListener('click', function (e) { e.stopPropagation(); });
   }
 
+  // ---- Masaustu ust menu: sigmayan baglantilar "Menu" acilir listesine ----
+  // Dar laptop ekranlarinda (ör. 14") baglantilar profil/bildirim alanini ekran disina itiyordu.
+  // Sondan baslayarak sigmayan baglantilar gizlenir, kopyalari "Menu" dugmesinin listesinde gosterilir. 920px alti: mobil hamburger.
+  var rightEl = navEl ? navEl.querySelector('.right') : null;
+  if (navEl && linksEl && rightEl) {
+    var more = document.createElement('div');
+    more.className = 'nav-more';
+    more.innerHTML = '<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>' +
+      '<span>' + (/(^|;\s*)ui_culture=en/.test(document.cookie) ? 'Menu' : 'Menü') + '</span></button><div class="nav-more-menu" role="menu"></div>';
+    linksEl.appendChild(more);
+    var moreBtn = more.querySelector('.nav-more-btn'), moreMenu = more.querySelector('.nav-more-menu');
+    var setMore = function (open) { more.classList.toggle('open', open); moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    moreBtn.addEventListener('click', function (e) { e.stopPropagation(); setMore(!more.classList.contains('open')); });
+    document.addEventListener('click', function () { setMore(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more.classList.contains('open')) { setMore(false); moreBtn.focus(); } });
+
+    var navItems = function () {
+      var out = [], ch = linksEl.children;
+      for (var i = 0; i < ch.length; i++) if (ch[i] !== more) out.push(ch[i]);
+      return out;
+    };
+    var overflows = function () {
+      // sag alan (profil) nav kutusunun disina tasiyor mu, ya da baglantilar sag alana biniyor mu
+      var nr = navEl.getBoundingClientRect(), rr = rightEl.getBoundingClientRect(), lr = linksEl.getBoundingClientRect();
+      return rr.right > nr.right + 1 || lr.right > rr.left - 4 || linksEl.scrollWidth > linksEl.clientWidth + 1;
+    };
+    var fitNav = function () {
+      var items = navItems(), i;
+      for (i = 0; i < items.length; i++) items[i].classList.remove('nav-ovf');
+      more.classList.remove('on', 'has-active'); moreMenu.innerHTML = ''; setMore(false);
+      if (window.innerWidth <= 920 || !overflows()) return;
+      more.classList.add('on');
+      // once aktif olmayanlari sondan gizle; aktif sayfa baglantisi mumkun oldugunca gorunur kalsin
+      var order = [];
+      for (i = items.length - 1; i >= 0; i--) if (!items[i].classList.contains('active')) order.push(items[i]);
+      for (i = items.length - 1; i >= 0; i--) if (items[i].classList.contains('active')) order.push(items[i]);
+      for (i = 0; i < order.length && overflows(); i++) order[i].classList.add('nav-ovf');
+      // gizlenenlerin kopyalari menude, menudeki sira ustteki siraya uyar
+      for (i = 0; i < items.length; i++) {
+        if (!items[i].classList.contains('nav-ovf')) continue;
+        var c = items[i].cloneNode(true);
+        c.classList.remove('nav-ovf'); c.setAttribute('role', 'menuitem');
+        if (c.classList.contains('active')) more.classList.add('has-active');
+        moreMenu.appendChild(c);
+      }
+    };
+    var fitQueued = false;
+    var queueFit = function () { if (fitQueued) return; fitQueued = true; (window.requestAnimationFrame || setTimeout)(function () { fitQueued = false; fitNav(); }); };
+    window.addEventListener('resize', queueFit);
+    window.addEventListener('load', queueFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+    // dil degisince baglanti metinleri degisir: yeniden olc
+    var langBtnsNav = document.querySelectorAll('[data-lang]');
+    for (var lb = 0; lb < langBtnsNav.length; lb++) langBtnsNav[lb].addEventListener('click', function () { setTimeout(fitNav, 0); });
+    fitNav();
+  }
+
   // ---- Profil dropdown ----
   var user = document.querySelector('.user');
   var menu = document.getElementById('userMenu');
@@ -415,7 +473,7 @@
   })();
 
   // ---- Uygulama sürümü (footer) ----
-  var APP_VERSION = 'v2.60.1';
+  var APP_VERSION = 'v2.60.2';
   (function () {
     var f = document.querySelector('.app-footer');
     if (f && !f.querySelector('.app-version')) {

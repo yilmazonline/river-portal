@@ -4594,3 +4594,25 @@ html[data-theme="light"] .kb-panel{background:#fff;box-shadow:0 24px 60px rgba(1
 .tm-empty{color:var(--muted);font-size:13.5px;padding:14px 20px 18px}
 #tmTable th,#tmTable td:nth-child(2),#tmTable td:nth-child(4),#tmTable td:nth-child(5){white-space:nowrap}
 #tmTable td:first-child{min-width:220px}
+
+/* ===== Ust menu: sigmayan baglantilar "Menu" (hamburger) acilir listesine tasinir (yalniz masaustu, >920px) =====
+   common.js menuyu olcer; profil ve bildirim alani her genislikte gorunur kalir. 920px altinda mevcut mobil hamburger gecerli. */
+.nav .links .nav-ovf{display:none !important}
+.nav-more{position:relative;display:none;flex:0 0 auto}
+.nav-more.on{display:block}
+.nav-more-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;border:1px solid transparent;background:none;
+  color:var(--muted);font:500 14px var(--inter);cursor:pointer;white-space:nowrap;transition:.2s}
+.nav-more-btn:hover,.nav-more.open .nav-more-btn{color:var(--text);background:var(--stroke-2)}
+.nav-more.has-active .nav-more-btn{color:var(--text);background:var(--glass);border-color:var(--stroke)}
+.nav-more-btn:focus-visible{outline:2px solid var(--brand-cyan);outline-offset:2px}
+.nav-more-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:220px;max-height:70vh;overflow-y:auto;padding:6px;z-index:95;
+  background:rgba(12,20,38,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--stroke);border-radius:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;flex-direction:column;gap:2px}
+.nav-more.open .nav-more-menu{display:flex;animation:pop .16s ease}
+.nav-more-menu a,.nav-more-menu .nav-soon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-more-menu a:hover{color:var(--text);background:var(--stroke-2)}
+.nav-more-menu a.active{color:var(--text);background:var(--glass);box-shadow:inset 0 0 0 1px var(--stroke)}
+html[data-theme="light"] .nav-more-menu{background:#FFFFFF;box-shadow:0 24px 60px -20px rgba(20,30,70,.35)}
+@media(max-width:1280px){.nav .brand .sub{display:none}}
+@media(max-width:920px){.nav-more,.nav-more.on{display:none}}

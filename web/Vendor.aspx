@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>River Vendor Kontrol Merkezi</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/site.css?v=170" />
+<link rel="stylesheet" href="css/site.css?v=171" />
 <link rel="icon" type="image/svg+xml" href="assets/RIVER_AI_badge.svg" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -199,7 +199,7 @@
   })(ss[k]); }
 })();
 </script>
-<script src="js/common.js?v=186"></script>
+<script src="js/common.js?v=187"></script>
 <script>window.VDATA = <%= ChartsJson %>;</script>
 <script src="js/vendor.js?v=3"></script>
 </body>

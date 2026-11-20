@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>River · Satış Materyalleri</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/site.css?v=170" />
+<link rel="stylesheet" href="css/site.css?v=171" />
 <link rel="icon" type="image/svg+xml" href="assets/RIVER_AI_badge.svg" />
 </head>
 <body>
@@ -95,7 +95,7 @@
 </div>
 </div>
 
-<script src="js/common.js?v=186"></script>
+<script src="js/common.js?v=187"></script>
 <script src="js/materials.js?v=5"></script>
 <% if (NewLayout) { %><script src="js/salesmats.js?v=2"></script><% if (IsVendor) { %><script src="js/smadmin.js?v=1"></script><% } %><% } %>
 </body>
