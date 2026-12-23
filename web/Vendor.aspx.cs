@@ -26,6 +26,9 @@ public partial class VendorPage : Page
     public string CustomerDetails = "";
     public string ChartsJson = "{}";
     public string FlashMsg = "";
+    public string AccessHtml = "";            // Kullanici Talepleri (69. migration yoksa bos: bolum gorunmez)
+    public int AccessCount = 0;
+    public string AccessCompaniesJson = "{}";
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -62,6 +65,8 @@ public partial class VendorPage : Page
         QueueHtml = BuildQueue(queue);
         RegQueueHtml = BuildRegQueue();
         AllDemosHtml = BuildAllDemos();
+        try { BuildAccess(); }
+        catch { AccessHtml = ""; AccessCount = 0; }
         List<UserRow> allUsers = Repo.GetAllUsers();
         System.Collections.Generic.Dictionary<int, SupportPlan> plans = Repo.GetSupportPlanMap();
         BuildPartnersGlass(partners, allUsers, plans, out PartnerTiles, out PartnerDetails);
@@ -69,6 +74,54 @@ public partial class VendorPage : Page
 
         try { ChartsJson = Repo.GetVendorChartsJson(); }
         catch { ChartsJson = "{}"; }
+    }
+
+    // Kullanici Talepleri: metinler Turkce yazilir, Ingilizcesi i18n.js sozlugunden gelir; talep edenin yazdiklari data-no-i18n
+    private void BuildAccess()
+    {
+        if (!AccessRequests.Ready()) return;
+        List<AccessReq> list = AccessRequests.Pending();
+        AccessCount = list.Count;
+        if (list.Count == 0) { AccessHtml = "<div class=\"reg-queue-item\"><div class=\"mod\">Bekleyen kullanıcı talebi yok.</div></div>"; return; }
+
+        Dictionary<string, object> co = new Dictionary<string, object>();
+        foreach (string type in new string[] { "Partner", "Customer" })
+            co[type] = Repo.GetCompaniesByType(type).Select(x => new { id = x.CompanyId, name = x.Name }).ToList();
+        System.Web.Script.Serialization.JavaScriptSerializer js = new System.Web.Script.Serialization.JavaScriptSerializer();
+        js.MaxJsonLength = 8 * 1024 * 1024;
+        AccessCompaniesJson = js.Serialize(co);   // < > ' karakterlerini \u00XX olarak yazar
+
+        StringBuilder sb = new StringBuilder();
+        foreach (AccessReq r in list)
+        {
+            string k = "ac" + r.Id;
+            sb.Append("<div class=\"reg-queue-item ac-item\" data-id=\"" + r.Id + "\">");
+            sb.Append("<div class=\"ac-head\"><div class=\"ac-info\"><div class=\"cn\" data-no-i18n=\"1\">" + Fmt.Enc(r.FullName) + " <span>· " + Fmt.Enc(r.Company) + "</span></div>");
+            sb.Append("<dl class=\"ac-dl\">");
+            sb.Append("<div><dt>Rol</dt><dd data-no-i18n=\"1\">" + Fmt.Enc(r.JobRole) + "</dd></div>");
+            sb.Append("<div><dt>E-posta</dt><dd data-no-i18n=\"1\"><a href=\"mailto:" + Fmt.Enc(r.Email) + "\">" + Fmt.Enc(r.Email) + "</a></dd></div>");
+            sb.Append("<div><dt>Telefon</dt><dd data-no-i18n=\"1\">" + Fmt.Enc(r.Phone) + "</dd></div>");
+            sb.Append("<div><dt>Talep tarihi</dt><dd>" + r.CreatedAt.ToTrLocal().ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture) + "</dd></div>");
+            sb.Append("</dl></div>");
+            sb.Append("<div class=\"ac-btns\"><button type=\"button\" class=\"btn-cyan\" data-ac=\"approve\" aria-expanded=\"false\" aria-controls=\"" + k + "a\">Onayla</button>");
+            sb.Append("<button type=\"button\" class=\"btn-ghost\" data-ac=\"reject\" aria-expanded=\"false\" aria-controls=\"" + k + "r\">Reddet</button></div></div>");
+
+            sb.Append("<form class=\"ac-panel\" id=\"" + k + "a\" data-op=\"approve\" data-noload=\"1\" novalidate hidden><div class=\"ac-grid\">");
+            sb.Append("<label>Kullanıcı Tipi<select class=\"input st-select\" name=\"type\"><option value=\"\">Seçin</option><option value=\"Partner\">İş Ortağı</option><option value=\"Customer\">Müşteri</option></select></label>");
+            sb.Append("<label>Firma<select class=\"input st-select\" name=\"company\" data-no-i18n=\"1\" disabled></select></label>");
+            sb.Append("<label>Rol<select class=\"input st-select\" name=\"role\" disabled></select></label>");
+            sb.Append("<label>Kullanıcı Dili<select class=\"input st-select\" name=\"culture\"><option value=\"tr\"" + (r.Culture == "en" ? "" : " selected") + ">Türkçe</option><option value=\"en\"" + (r.Culture == "en" ? " selected" : "") + ">English</option></select></label></div>");
+            sb.Append("<p class=\"ac-note\">Firma listede yoksa önce ekleyin: <a href=\"PartnerCreate.aspx\">+ Bayi Oluştur</a> · <a href=\"PartnerCreate.aspx?type=customer\">+ Müşteri Oluştur</a></p>");
+            sb.Append("<div class=\"ac-err\" role=\"alert\" hidden></div>");
+            sb.Append("<button type=\"submit\" class=\"btn-cyan\">Kullanıcıyı Oluştur ve Bildir</button></form>");
+
+            sb.Append("<form class=\"ac-panel\" id=\"" + k + "r\" data-op=\"reject\" data-noload=\"1\" novalidate hidden>");
+            sb.Append("<label>Onaylanmama sebebi<textarea class=\"input\" name=\"reason\" rows=\"3\" maxlength=\"1000\"></textarea></label>");
+            sb.Append("<p class=\"ac-note\">Bu metin talep edene e-posta ile iletilir.</p>");
+            sb.Append("<div class=\"ac-err\" role=\"alert\" hidden></div>");
+            sb.Append("<button type=\"submit\" class=\"btn-cyan danger\">Reddet ve Bildir</button></form></div>");
+        }
+        AccessHtml = sb.ToString();
     }
 
     private string DemoStLabel(string s)

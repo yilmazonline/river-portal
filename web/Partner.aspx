@@ -2,11 +2,11 @@
 <html lang="<%= Culture %>">
 <head>
 <meta charset="utf-8" />
-<script src="<%= ResolveUrl("~/js/i18n.js") %>?v=51"></script>
+<script src="<%= ResolveUrl("~/js/i18n.js") %>?v=52"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/site.css?v=171" />
+<link rel="stylesheet" href="css/site.css?v=172" />
 <link rel="icon" type="image/svg+xml" href="assets/RIVER_AI_badge.svg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css" />
@@ -329,7 +329,7 @@
 </div>
 </div>
 
-<script src="js/common.js?v=187"></script>
+<script src="js/common.js?v=188"></script>
 <script src="js/partner.js?v=7"></script>
 <script>
 (function () {

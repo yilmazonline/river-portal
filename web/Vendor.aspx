@@ -2,11 +2,11 @@
 <html lang="<%= Culture %>">
 <head>
 <meta charset="utf-8" />
-<script src="<%= ResolveUrl("~/js/i18n.js") %>?v=51"></script>
+<script src="<%= ResolveUrl("~/js/i18n.js") %>?v=52"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>River Vendor Kontrol Merkezi</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/site.css?v=171" />
+<link rel="stylesheet" href="css/site.css?v=172" />
 <link rel="icon" type="image/svg+xml" href="assets/RIVER_AI_badge.svg" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -89,6 +89,13 @@
       <div class="v" style="background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent"><%= PendingDemos %></div>
     </div>
   </div>
+
+  <% if (AccessHtml.Length > 0) { %>
+  <div class="card" style="margin-top:22px" id="sec-access">
+    <div class="section-h"><span>Kullanıcı Talepleri</span><span class="st pending" id="acCount"<%= AccessCount == 0 ? " hidden" : "" %>><%= AccessCount %></span></div>
+    <%= AccessHtml %>
+  </div>
+  <% } %>
 
   <div class="dash-section collapsed" id="dashSection" style="margin-top:26px">
     <div class="dash-head" id="dashToggle">
@@ -199,8 +206,10 @@
   })(ss[k]); }
 })();
 </script>
-<script src="js/common.js?v=187"></script>
+<script src="js/common.js?v=188"></script>
 <script>window.VDATA = <%= ChartsJson %>;</script>
 <script src="js/vendor.js?v=3"></script>
+<% if (AccessCount > 0) { %><script>window.ACCESS_COMPANIES = <%= AccessCompaniesJson %>;</script>
+<script src="js/access-admin.js?v=1"></script><% } %>
 </body>
 </html>

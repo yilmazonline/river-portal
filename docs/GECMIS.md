@@ -64,6 +64,9 @@ Alacaklarda ara tahsilatlar; Akademi ana ekranı yeniden tasarımı (kategori ra
 ### Oturum
 - **v2.60.0:** Kalıcı oturum: imzalı `rv_auth` çerezi (HMAC, `Auth.CookieKey`), 30 gün ve kullanıldıkça yenilenir. Sunucu oturumu (60 dk boşta kalma, uygulama yeniden başlaması, güncelleme) düşse de kullanıcı çıkışa düşmez. Şifre değişince eski çerezler geçersiz, pasif kullanıcı dışarıda kalır, Çıkış çerezi siler.
 
+### Kullanıcı talepleri
+- **v2.61.0:** Giriş ekranında "Kullanıcı Talebi Oluştur". E-posta 6 haneli kodla doğrulanır (10 dakika, 5 deneme, tek kullanım; e-posta başına saatte 5, IP başına 15, toplam 120 kod). Yeni talep `Support.NotifyEmail` adresine gider ve Vendor ana sayfasında listelenir; onayda firma, tip ve rol seçilir, kullanıcı oluşur ve şifre e-postayla gider; rette sebep bildirilir. Hesabı olan adrese de aynı yanıt verilir; hesabın varlığı yalnız kod doğrulandıktan sonra adresin sahibine söylenir. Fol personeli yetkisi bu akıştan verilemez. Migration 69.
+
 ### Görseller (kodda değil, `tools/kapaklar/` üreticisiyle)
 - 17 River AI ürününün **"Ürün Özellikleri" kapakları:** A4 PDF (doküman başına eklenecek) + 16:9 WebP (Akademi'de doküman kapağı). Satış teması: koyu üst bölüm, çapraz kesimli beyaz bant, ürün başına renk geçişi ve Lucide ikonu.
 - Akademi doküman kapağı 16:9 şablonu (aynı tasarım dili).

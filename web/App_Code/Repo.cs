@@ -1009,10 +1009,16 @@ public static class Repo
     public static int CreateUser(int companyId, string fullName, string email, string passwordHash, string role, string culture, string permissions)
     {
         using (SqlConnection con = Db.Open())
+            return CreateUser(con, null, companyId, fullName, email, passwordHash, role, culture, permissions);
+    }
+
+    // Baska bir islemle ayni transaction icinde (kullanici talebi onayi)
+    public static int CreateUser(SqlConnection con, SqlTransaction tx, int companyId, string fullName, string email, string passwordHash, string role, string culture, string permissions)
+    {
         using (SqlCommand cmd = new SqlCommand(
             "INSERT INTO dbo.Users (CompanyId, FullName, Email, PasswordHash, Role, Permissions, PreferredCulture, IsActive) " +
             "OUTPUT INSERTED.UserId " +
-            "VALUES (@c, @n, @e, @h, @r, @perm, @cul, 1)", con))
+            "VALUES (@c, @n, @e, @h, @r, @perm, @cul, 1)", con, tx))
         {
             cmd.Parameters.AddWithValue("@c", companyId);
             cmd.Parameters.AddWithValue("@n", (object)fullName ?? "");

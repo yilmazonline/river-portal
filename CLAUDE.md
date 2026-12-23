@@ -31,7 +31,7 @@ Ayrıntılar: `docs/MIMARI.md` (bütün sayfa/modül/tablo envanteri) · `docs/G
    - Dosya yükleme: uzantı beyaz listesi + boyut sınırı + `Guid` dosya adı; silerken `Path.GetFileName`.
 5. **Sürüm ve önbellek:** Her teslimde `web/js/common.js` içindeki `APP_VERSION` artırılır (küçük: v2.60.0 → v2.60.1, özellik: v2.61.0). Değişen CSS/JS'nin `?v=` numarası **bütün `.aspx` dosyalarında** artırılır (ör. `css/site.css?v=170` → `171`, `js/leads.js?v=9` → `10`).
 6. **Arayüz metinleri:** Türkçe; **uzun/orta tire (— –) yok**, yerine orta nokta (·) ya da yeniden kurulmuş cümle. Kullanıcıya görünen hata mesajları ne yapması gerektiğini söyler.
-7. **Veritabanı değişikliği:** Yalnız yeni numaralı migration ile: `database/NN_kisa_ad.sql` (son numara 68; sıradaki 69). Tekrar çalıştırmaya dayanıklı yaz (`IF OBJECT_ID('dbo.X') IS NULL`, `IF COL_LENGTH('dbo.T','C') IS NULL`). Kod, migration uygulanmamışken de çökmemeli (bkz. `Leads.HasGender` deseni: sütun yoksa eski davranış).
+7. **Veritabanı değişikliği:** Yalnız yeni numaralı migration ile: `database/NN_kisa_ad.sql` (son numara 69; sıradaki 70). Tekrar çalıştırmaya dayanıklı yaz (`IF OBJECT_ID('dbo.X') IS NULL`, `IF COL_LENGTH('dbo.T','C') IS NULL`). Kod, migration uygulanmamışken de çökmemeli (bkz. `Leads.HasGender` deseni: sütun yoksa eski davranış).
 8. **Kullanıcı verisine dokunma:** `assets/traincovers`, `assets/avatars`, `assets/catcovers`, `ticketfiles`, `forumfiles`, `materials`, `trainingdocs`, `App_Data` ve `..\transfer_data` canlıda yaşar; depoda yok, dağıtımda atlanır.
 9. **Gizli bilgiler:** `web/secrets.config` ve `web/connectionStrings.config` Git'e girmez; içeriklerini sohbete, commit mesajına, belgeye ya da koda yazma. Yeni bir gizli ayar gerekirse `secrets.config.example`'a boş değerle ekle, kullanıcıdan sunucudaki `secrets.config`'e girmesini iste.
 
@@ -70,6 +70,7 @@ Ayrıntılar: `docs/MIMARI.md` (bütün sayfa/modül/tablo envanteri) · `docs/G
 | Modül | Ana dosyalar |
 |---|---|
 | Kimlik, yetki, menü | `App_Code/Auth.cs`, `Nav.cs`, `Login.aspx`, `Global.asax` |
+| Kullanıcı talepleri (girişten talep, vendor onayı) | `App_Code/AccessRequests.cs`, `AccessRequest.ashx` (oturumsuz), `AccessDecision.ashx`, `js/access-request.js`, `js/access-admin.js`, `Vendor.aspx` |
 | Destek talepleri + AI ön yanıt | `NewTicket.aspx`, `AddTicket.aspx.cs`, `Tickets.aspx`, `TicketDetail.aspx`, `TicketAction.aspx`, `App_Code/Kb.cs`, `KbAction.ashx`, `KnowledgeBase.aspx`, `js/kb-suggest.js`, `js/kb-admin.js` |
 | River Akademi | `Training.aspx`, `TrainingManage.aspx`, `TrainingEdit.aspx`, `AddTraining*.aspx`, `Exams*.aspx`, `Certificate*.aspx`, `App_Code/TrainingCats.cs`, `LearningPath.cs`, `js/training.js`, `js/training-manage.js` |
 | Lead Merkezi | `Leads.aspx`, `LeadAction.ashx`, `App_Code/Leads.cs`, `LeadEngine.cs` (Graph, gönderim, yanıtlar, Claude), `LeadAi.cs`, `TrNames.cs`, `js/leads.js` |

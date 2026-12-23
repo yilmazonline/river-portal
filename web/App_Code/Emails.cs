@@ -356,6 +356,36 @@ Button(loginUrl, "Portala Giriş Yap") +
         return Shell("Şifreniz yenilendi", inner);
     }
 
+    // ===================== KULLANICI TALEPLERI (giris ekrani) =====================
+    // Dogrulama kodu: henuz dogrulanmamis bir adrese gider; formda yazilan hicbir metin (ad, firma) bilerek KONMAZ
+    public static string AccessCode(string code, int minutes, bool en)
+    {
+        string inner =
+"<p style=\"margin:0 0 16px;\">" + (en ? "Enter this code on the sign-in page to complete your user request:" : "Kullanıcı talebinizi tamamlamak için giriş ekranında bu kodu yazın:") + "</p>" +
+"<div style=\"font-family:Consolas,Menlo,monospace;font-size:28px;font-weight:700;color:#16213C;background:#F3F5FB;border:1px dashed #C6CEE4;border-radius:10px;padding:16px;letter-spacing:8px;text-align:center;\">" + E(code) + "</div>" +
+"<p style=\"margin:16px 0 0;font-size:12.5px;color:#8A97AE;\">" + (en ? "The code is valid for " + minutes + " minutes. If you did not make this request, you can ignore this email; no account will be created." : "Kod " + minutes + " dakika geçerlidir. Bu talebi siz yapmadıysanız e-postayı yok sayabilirsiniz; hesap oluşturulmaz.") + "</p>";
+        return Shell(en ? "Your verification code" : "Doğrulama kodunuz", inner);
+    }
+
+    // Yeni talep (destek ekibine)
+    public static string AccessNew(AccessReq r, string url)
+    {
+        return Notice("Yeni kullanıcı talebi", "Giriş ekranından yeni bir kullanıcı talebi geldi. E-posta adresi doğrulandı. Talebi portal ana sayfasındaki Kullanıcı Talepleri bölümünden onaylayabilir ya da reddedebilirsiniz.",
+            new string[] { "Firma", r.Company, "Ad Soyad", r.FullName, "Rol", r.JobRole, "Telefon", r.Phone, "E-posta", r.Email }, url, "Talebi Görüntüle");
+    }
+
+    // Ret bildirimi (talep edene, talebin dilinde)
+    public static string AccessRejected(string fullName, string reason, bool en)
+    {
+        string inner =
+"<p style=\"margin:0 0 6px;\">" + (en ? "Hello" : "Merhaba") + " <b style=\"color:#1B2440;\">" + E(fullName) + "</b>,</p>" +
+"<p style=\"margin:0 0 18px;\">" + (en ? "We reviewed your user request for River Assistant Portal and could not approve it." : "River Asistan Portal için oluşturduğunuz kullanıcı talebini inceledik; talebiniz onaylanmadı.") + "</p>" +
+"<div style=\"margin:0 0 5px;font-size:12px;color:#8A97AE;\">" + (en ? "Reason" : "Sebep") + "</div>" +
+"<div style=\"background:#F6F8FC;border:1px solid #E6EBF3;border-radius:12px;padding:14px 16px;color:#1B2440;\">" + E(reason).Replace("\r\n", "<br>").Replace("\n", "<br>") + "</div>" +
+"<p style=\"margin:16px 0 0;\">" + (en ? "You can submit a new request from the sign-in page after making the necessary corrections." : "Gerekli düzeltmeyi yaptıktan sonra giriş ekranından yeni bir talep oluşturabilirsiniz.") + "</p>";
+        return Shell(en ? "About your user request" : "Kullanıcı talebiniz hakkında", inner);
+    }
+
     // Esnek bildirim sablonu: baslik + giris + anahtar/deger satirlari + opsiyonel buton
     // ===================== TOPLU BILDIRIM TEMALARI =====================
     // theme: duyuru | yenilik | bakim | etkinlik | kritik

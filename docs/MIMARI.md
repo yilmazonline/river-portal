@@ -154,6 +154,8 @@ Sunucuda Lead görevi `C:\RiverCron\lead-cron.ps1` ile çalışır ("River Lead 
 
 | Dosya | Açıklama | Satır |
 |---|---|---|
+| `AccessDecision.ashx` | Kullanici talepleri: approve (kullaniciyi olusturur, giris bilgilerini gonderir) / reject (sebebi bildirir). Yalniz Auth.IsVendor; POST + ayni site. | 47 |
+| `AccessRequest.ashx` | Giris ekranindaki kullanici talebi ucu. OTURUMSUZ: POST + ayni site, hiz siniri. code (dogrulama kodu) / submit (kod dogruysa talep). | 45 |
 | `BroadcastEmails.ashx` | Toplu bildirim: ek e-posta adreslerini analiz eder (ayirir). Gonderimle ayni kod: EmailListParser.Analyze. | 28 |
 | `BroadcastTest.ashx` | Toplu bildirim: e-postayi yalniz oturumdaki yoneticinin adresine test olarak gonderir (POST + ayni site). | 37 |
 | `ForumApi.ashx` | Forum islemleri (JSON). Okuma GET, yazma POST + ayni site. Gelistirme asamasinda yalniz Fol personeli (ForumRepo.CanAccess). | 208 |
@@ -184,6 +186,7 @@ Sunucuda Lead görevi `C:\RiverCron\lead-cron.ps1` ile çalışır ("River Lead 
 
 | Dosya | Açıklama | Satır |
 |---|---|---|
+| `App_Code/AccessRequests.cs` | Kullanici talepleri (69. migration): dogrulama kodu, hiz sinirlari, talep kaydi, onay (yalniz bayi / musteri rolleri) ve ret. Tablolar yoksa ozellik gizlenir (Ready). | 266 |
 | `App_Code/Auth.cs` | Oturum tabanli kimlik. Login basarili olunca Set(...) cagrilir. Korumali sayfalar Page_Load'da Auth.Require(this) veya Auth.RequireVendor(this) cagirir. | 262 |
 | `App_Code/BroadcastHtml.cs` | Toplu bildirim e-postasi: hazir tema ya da ozel HTML. Onizleme, test gonderimi ve asil gonderim ayni yoldan gecer. | 70 |
 | `App_Code/DateExt.cs` | Depoda UTC (SYSUTCDATETIME) tutulan zamanlari Turkiye saatine cevirir. Sunucunun saat diliminden BAGIMSIZ calisir: her zaman UTC -> Istanbul (UTC+3). | 29 |
@@ -228,6 +231,8 @@ Sunucuda Lead görevi `C:\RiverCron\lead-cron.ps1` ile çalışır ("River Lead 
 
 | Dosya | Açıklama | Satır |
 |---|---|---|
+| `js/access-admin.js` | Vendor ana sayfasi: Kullanici Talepleri onay / ret panelleri | 52 |
+| `js/access-request.js` | Giris ekrani: kullanici talebi formu, e-posta kodu, sonuc | 52 |
 | `js/acshelf.js` | Akademi ana ekrani: kaydirilabilir kategori rafi (her alt kategori ayri kart) + kategori sayfasi (Videolar / Dokumanlar). | 208 |
 | `js/common.js` |  | 728 |
 | `js/demos.js` |  | 42 |
@@ -326,6 +331,7 @@ Numaralı dosyalar sırayla ve **bir kez** uygulanır; hepsi tekrar çalıştır
 | `66_knowledge_base.sql` | 66) BILGI TABANI + DESTEK TALEBI AI ON YANITI | KbAnswers, KbEntries |
 | `67_leads_hitap.sql` | 67) LEAD MERKEZI: HITAP (Ad Bey / Ad Hanim) |  |
 | `68_leads_imza_danisman_sablon.sql` | 68) LEAD MERKEZI: otomatik imza kaldirildi + danisman ilk e-posta sablonu |  |
+| `69_access_requests.sql` | 69) KULLANICI TALEPLERI: AccessCodes (dogrulama kodlari, ozet olarak), AccessRequests (talepler) |  |
 | `CLEANUP_golive.sql` | CLEANUP_golive.sql — CANLIYA ALMADAN ÖNCE test verisi temizligi |  |
 | `CLEANUP_support_tickets.sql` | CLEANUP_support_tickets.sql — Su ana kadar girilmis TUM destek taleplerini siler |  |
 | `RESET_intro_all_users.sql` | Karsilama videosunu tum kullanicilara yeniden (bir kez) goster. */ |  |

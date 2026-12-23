@@ -4616,3 +4616,50 @@ html[data-theme="light"] .kb-panel{background:#fff;box-shadow:0 24px 60px rgba(1
 html[data-theme="light"] .nav-more-menu{background:#FFFFFF;box-shadow:0 24px 60px -20px rgba(20,30,70,.35)}
 @media(max-width:1280px){.nav .brand .sub{display:none}}
 @media(max-width:920px){.nav-more,.nav-more.on{display:none}}
+
+/* ===== Kullanici talepleri: giris ekrani formu (.ar-) ve vendor ana sayfasi kuyrugu (.ac-) ===== */
+.ar-cta{margin-top:20px;padding-top:18px;border-top:1px solid var(--stroke-2);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.ar-cta .btn-ghost{width:100%;padding:12px;border-radius:14px;font-size:14px;font-weight:600}
+.ar-view h2{font-family:var(--sora);font-weight:700;font-size:17px;margin:0 0 16px;outline:none}
+.ar-view .btn-login{margin-top:6px}
+.ar-hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.ar-text{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0 0 16px}
+.ar-text b{color:var(--text);overflow-wrap:anywhere}
+.field input.ar-code{font:700 22px ui-monospace,Consolas,monospace;letter-spacing:.35em;text-align:center}
+.ar-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:14px}
+.ar-links.center{justify-content:center}
+.ar-links button{background:none;border:none;padding:4px;color:var(--muted);font:500 12.5px var(--inter);cursor:pointer}
+.ar-links button:hover:not(:disabled){color:var(--text);text-decoration:underline}
+.ar-links button:focus-visible{outline:2px solid var(--brand-cyan);outline-offset:2px;border-radius:4px}
+.ar-links button:disabled{opacity:.55;cursor:default}
+.ar-done{margin:0;line-height:1.65}
+html[data-theme="light"] .login-err{background:rgba(220,20,60,.10);border-color:rgba(220,20,60,.35);color:#B4123E}
+
+.ac-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 20px;flex-wrap:wrap}
+.ac-info{flex:1 1 320px;min-width:0}
+.ac-info .cn{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.ac-info .cn span{color:var(--muted);font-weight:400}
+.ac-dl{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:8px;font-size:13px}
+.ac-dl div{min-width:0}
+.ac-dl dt{font-size:11.5px;color:var(--muted)}
+.ac-dl dd{margin:0;overflow-wrap:anywhere}
+.ac-dl a{color:inherit}
+.ac-btns{display:flex;gap:8px}
+.ac-btns button{min-width:104px;padding:10px 16px}
+.ac-panel{margin-top:14px;padding:16px;border:1px solid var(--stroke);border-radius:14px}
+.ac-panel[hidden],#acCount[hidden]{display:none}
+.ac-panel label{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.ac-panel label .input{display:block;margin-top:6px;width:100%;padding:10px 12px;font-size:13.5px}
+.ac-panel select:disabled{opacity:.55}
+.ac-panel textarea{resize:vertical}
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ac-note{font-size:12.5px;color:var(--muted);margin:10px 0 12px}
+.ac-note a{color:var(--text)}
+.ac-err{font-size:13px;color:#FF9DB5;margin:0 0 12px}
+html[data-theme="light"] .ac-err{color:#B4123E}
+.ac-panel button[type=submit]{padding:11px 20px}
+.ac-result{font-size:13.5px;color:var(--ok);line-height:1.6}
+.ac-result.warn{color:var(--warn)}
+html[data-theme="light"] .ac-result{color:#0A7D50}
+html[data-theme="light"] .ac-result.warn{color:#8A5A00}
+@media(max-width:640px){.ac-btns{width:100%}.ac-btns button,.ac-panel button[type=submit]{flex:1;width:100%}}

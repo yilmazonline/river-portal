@@ -6,6 +6,7 @@ public partial class LoginPage : Page
 {
     public bool ShowError = false;
     public bool ShowForgotOk = false;
+    public bool CanRequest = false;   // "Kullanici Talebi Olustur" (69. migration uygulanmamissa gizli)
 
     // Acilis sayfasi: Auth.HomeUrl (tek kural; Default.aspx ile ayni)
     private static string HomeFor(string role) { return Auth.HomeUrl; }
@@ -18,6 +19,7 @@ public partial class LoginPage : Page
             return;
         }
 
+        CanRequest = AccessRequests.Ready();
         if (Request.QueryString["forgot"] == "1") ShowForgotOk = true;
         if (string.Equals(Request.HttpMethod, "POST", StringComparison.OrdinalIgnoreCase))
         {

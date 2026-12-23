@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
-<script src="<%= ResolveUrl("~/js/i18n.js") %>?v=51"></script>
+<script src="<%= ResolveUrl("~/js/i18n.js") %>?v=52"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sertifika <%= V(C.CertNo) %> · <%= V(C.HolderName) %></title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
