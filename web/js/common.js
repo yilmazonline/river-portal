@@ -473,7 +473,7 @@
   })();
 
   // ---- Uygulama sürümü (footer) ----
-  var APP_VERSION = 'v2.61.0';
+  var APP_VERSION = 'v2.62.0';
   (function () {
     var f = document.querySelector('.app-footer');
     if (f && !f.querySelector('.app-version')) {

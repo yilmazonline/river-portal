@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>River · Forum</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/site.css?v=172" />
+<link rel="stylesheet" href="css/site.css?v=173" />
 <link rel="icon" type="image/svg+xml" href="assets/RIVER_AI_badge.svg" />
 </head>
 <body>
@@ -133,7 +133,7 @@
 </div>
 </div>
 <script>window.FORUM = { me: <%= MeJson %>, mod: <%= IsMod ? "true" : "false" %>, focus: <%= FocusPost %>, consent: <%= NeedsConsent ? "true" : "false" %> };</script>
-<script src="js/common.js?v=188"></script>
+<script src="js/common.js?v=189"></script>
 <script src="js/forum.js?v=8"></script>
 </body>
 </html>

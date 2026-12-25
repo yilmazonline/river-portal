@@ -142,7 +142,8 @@ public partial class ReceivablesPage : Page
         RowsHtml = rb.Length > 0 ? rb.ToString() : "<tr><td colspan=\"7\" class=\"rc-empty\">Henüz alacak yok. Teklif'te faturası gönderilen siparişler burada listelenir.</td></tr>";
     }
 
-    /// <summary>Son tahsilatlar: en yeni 25 odeme. Nitelik: alacagi kapatan son odeme "Kapanis", digerleri "Ara tahsilat"; odeme sekli altta.</summary>
+    /// <summary>Son tahsilatlar: butun odemeler, yeniden eskiye. Tarih araligi secilmemisse sayfa ilk 25'ini gosterir (Receivables.aspx).
+    /// data-d: tarih, data-a: tutar, data-c: doviz (secim toplami icin). Nitelik: alacagi kapatan son odeme "Kapanis", digerleri "Ara tahsilat"; odeme sekli altta.</summary>
     private static string BuildRecent(List<Receivable> all, Dictionary<int, List<RcvPayment>> pays)
     {
         Dictionary<int, Receivable> byId = new Dictionary<int, Receivable>();
@@ -151,19 +152,20 @@ public partial class ReceivablesPage : Page
         foreach (KeyValuePair<int, List<RcvPayment>> kv in pays) foreach (RcvPayment p in kv.Value) l.Add(new KeyValuePair<int, RcvPayment>(kv.Key, p));
         l.Sort(delegate (KeyValuePair<int, RcvPayment> a, KeyValuePair<int, RcvPayment> b) { int c = b.Value.PayDate.CompareTo(a.Value.PayDate); return c != 0 ? c : b.Value.PaymentId.CompareTo(a.Value.PaymentId); });
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < l.Count && i < 25; i++)
+        for (int i = 0; i < l.Count; i++)
         {
             Receivable r; if (!byId.TryGetValue(l[i].Key, out r)) continue;
             RcvPayment p = l[i].Value; List<RcvPayment> pl = pays[l[i].Key];
             bool closing = r.Status == "Paid" && pl[pl.Count - 1].PaymentId == p.PaymentId;
             string firm = r.CompanyName ?? r.CustomerName ?? r.PartnerName ?? ("#" + r.SourceOrderId);
-            sb.Append("<tr onclick=\"location.href='ReceivableDetail.aspx?id=" + r.ReceivableId + "'\">" +
-                "<td><span class=\"rc-st " + (closing ? "ok" : "info") + "\">" + (closing ? "Kapanış" : "Ara tahsilat") + "</span>" +
-                (string.IsNullOrEmpty(p.Method) ? "" : "<div class=\"rc-sub\">" + E(p.Method) + "</div>") + "</td>" +
-                "<td class=\"rc-date\">" + p.PayDate.ToString("dd.MM.yyyy") + "</td>" +
-                "<td><div class=\"rc-who\">" + E(firm) + "</div></td></tr>");
+            string cur = string.IsNullOrEmpty(r.Currency) ? "TL" : r.Currency.ToUpperInvariant();
+            sb.Append("<tr data-d=\"" + p.PayDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "\" data-a=\"" + p.Amount.ToString("0.00", CultureInfo.InvariantCulture) + "\" data-c=\"" + E(cur) + "\" onclick=\"location.href='ReceivableDetail.aspx?id=" + r.ReceivableId + "'\">" +
+                "<td class=\"rc-pick\"><label><input type=\"checkbox\" aria-label=\"" + E(firm) + ", " + p.PayDate.ToString("dd.MM.yyyy") + " tahsilatını seç\" /></label></td>" +
+                "<td class=\"rc-date\">" + p.PayDate.ToString("dd.MM.yyyy") + "<div class=\"rc-sub\">" + E(p.Method) + "</div></td>" +
+                "<td><div class=\"rc-who\">" + E(firm) + "</div><span class=\"rc-st " + (closing ? "ok" : "info") + "\">" + (closing ? "Kapanış" : "Ara tahsilat") + "</span></td>" +
+                "<td class=\"rc-num\"><b>" + ReceivableRepo.Money(p.Amount, cur) + "</b></td></tr>");
         }
-        return sb.Length > 0 ? sb.ToString() : "<tr><td colspan=\"3\" class=\"rc-dim\">Henüz tahsilat kaydı yok.</td></tr>";
+        return sb.Length > 0 ? sb.ToString() : "<tr><td colspan=\"4\" class=\"rc-dim\">Henüz tahsilat kaydı yok.</td></tr>";
     }
 
     /// <summary>Toplam bekleyen alacak: tahsil edilmemis tum vade tutarlari (cari secimi bekleyenler dahil), doviz bazinda.

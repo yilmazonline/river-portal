@@ -3551,13 +3551,32 @@ html[data-theme="light"] .tk-age.warn{color:#B4600C}html[data-theme="light"] .tk
    Ana tablo kesilmeden ~1110 px ister; yan yana yalniz icerik alani tam genislikteyken, daha darda alta iner. */
 .rc-side{display:none}
 .rc-split[data-view="paid"] .rc-side{display:block;margin-top:18px;border:1px solid var(--stroke);border-radius:16px;padding:14px 10px 8px;background:var(--glass)}
-@media(min-width:1560px){.rc-split[data-view="paid"]{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:start}.rc-split[data-view="paid"] .rc-side{margin-top:0}}
+@media(min-width:1560px){.rc-split[data-view="paid"]{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:16px;align-items:start}.rc-split[data-view="paid"] .rc-side{margin-top:0}}
 .rc-side h3{margin:0 4px 10px;font-family:var(--sora);font-size:15px}
 .rc-stbl td,.rc-stbl th{padding:9px 8px;font-size:13px}
 .rc-stbl td{white-space:normal}
 .rc-stbl td .rc-who{white-space:normal;overflow-wrap:anywhere}
 .rc-stbl tbody tr{cursor:pointer}
 .rc-stbl .rc-sub{margin-top:3px}
+.rc-side .rc-stbl{min-width:0;width:100%}
+.rc-stbl .rc-st{display:inline-block;margin-top:4px}
+.rc-stbl td.rc-num{white-space:nowrap}
+.rc-stbl tr[hidden],.rc-paysum .sel[hidden],.rc-range [hidden]{display:none}
+.rc-stbl tr.on td{background:rgba(192,25,230,.10)}
+.rc-stbl .rc-pick{width:36px;padding:0}
+.rc-pick label{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer}
+.rc-pick input{width:16px;height:16px;margin:0;accent-color:var(--btn);cursor:pointer}
+.rc-sscroll{max-height:560px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+@media(max-width:480px){.rc-side .rc-stbl td,.rc-side .rc-stbl th{padding-left:4px;padding-right:4px;font-size:12.5px}.rc-side .rc-stbl .rc-pick{width:28px;padding:0}}
+.rc-range{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0 4px 12px}
+.rc-range label{flex:1 1 130px;font-size:12px;color:var(--muted)}
+.rc-range .input{display:block;margin-top:5px;padding:8px 10px;font-size:13px;color-scheme:dark}
+html[data-theme="light"] .rc-range .input{color-scheme:light}
+.rc-range .btn-ghost{padding:9px 14px;font-size:13px}
+.rc-paysum{margin:10px 4px 4px;padding-top:10px;border-top:1px solid var(--stroke);font-size:13px;color:var(--muted)}
+.rc-paysum > div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.rc-paysum b{color:var(--text);font-variant-numeric:tabular-nums}
+.rc-paysum .sel{margin-top:6px;color:var(--text);font-size:14.5px;font-weight:600}
 /* Akademi: dokuman goruntuleyici */
 .doc-frame.k-image,.doc-frame.k-video{background:#0b0f22}
 .doc-frame video{width:100%;height:100%;display:block;background:#000}

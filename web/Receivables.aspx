@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>River · Alacaklar</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/site.css?v=172" />
+<link rel="stylesheet" href="css/site.css?v=173" />
 <link rel="icon" type="image/svg+xml" href="assets/RIVER_AI_badge.svg" />
 </head>
 <body>
@@ -86,10 +86,20 @@
     </div>
     <aside class="rc-side" aria-label="Son tahsilatlar">
       <h3>Son tahsilatlar</h3>
-      <div class="tbl-scroll"><table class="tk-table rc-stbl">
-        <thead><tr><th>Nitelik</th><th>Tarih</th><th>Firma</th></tr></thead>
-        <tbody><%= RecentHtml %></tbody>
+      <div class="rc-range">
+        <label>Başlangıç<input class="input" type="date" id="rcFrom" /></label>
+        <label>Bitiş<input class="input" type="date" id="rcTo" /></label>
+        <button type="button" class="btn-ghost" id="rcRangeX" hidden>Temizle</button>
+      </div>
+      <div class="tbl-scroll rc-sscroll"><table class="tk-table rc-stbl">
+        <thead><tr><th class="rc-pick"><label><input type="checkbox" id="rcPickAll" aria-label="Listelenen tahsilatların tümünü seç" /></label></th><th>Tarih</th><th>Firma</th><th class="rc-num">Tutar</th></tr></thead>
+        <tbody id="rcPays"><%= RecentHtml %></tbody>
       </table></div>
+      <div class="rc-none" id="rcPayNone" hidden></div>
+      <div class="rc-paysum" aria-live="polite">
+        <div><span id="rcListN"></span><b id="rcListT"></b></div>
+        <div class="sel" id="rcSel" hidden><span id="rcSelN"></span><b id="rcSelT"></b></div>
+      </div>
     </aside></div>
   </div>
 </div>
@@ -125,7 +135,7 @@
   if (auto) { open(auto); if (history.replaceState) history.replaceState(null, '', location.pathname); }
 })();
 </script>
-<script src="js/common.js?v=188"></script>
+<script src="js/common.js?v=189"></script>
 <script>
 (function () {
   var rows = [].slice.call(document.querySelectorAll('#rcRows tr[data-tab]')), q = document.getElementById('rcQ'), pager = document.getElementById('rcPager');
@@ -167,6 +177,43 @@
   document.getElementById('rcCh').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ch = b.getAttribute('data-c'); page = 1; [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); apply(); });
   q.addEventListener('input', function () { page = 1; clearTimeout(timer); timer = setTimeout(apply, 120); });
   apply();
+})();
+// Son tahsilatlar: tarih araligi, satir secimi ve toplamlar. Aralik yokken en yeni 25 kayit; dovizler TL'ye cevrilmez, ayri toplanir.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [].slice.call(document.querySelectorAll('#rcPays tr[data-d]')), from = $('rcFrom'), to = $('rcTo'), all = $('rcPickAll'), LAST = 25, shown = [];
+  var box = function (r) { return r.querySelector('input'); };
+  function total(list) {
+    var s = {}, k = [];
+    list.forEach(function (r) { var c = r.getAttribute('data-c'); if (!(c in s)) { s[c] = 0; k.push(c); } s[c] += Math.round(parseFloat(r.getAttribute('data-a')) * 100); });
+    k.sort(function (a, b) { return a === 'TL' ? -1 : b === 'TL' ? 1 : a < b ? -1 : 1; });
+    return k.length ? k.map(function (c) { return (s[c] / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + c; }).join(' + ') : '0,00 TL';
+  }
+  function sums() {
+    var sel = shown.filter(function (r) { return box(r).checked; });
+    rows.forEach(function (r) { r.classList.toggle('on', box(r).checked); });
+    $('rcListN').textContent = (from.value || to.value ? 'Aralıktaki ' : 'Son ') + shown.length + ' tahsilat'; $('rcListT').textContent = total(shown);
+    $('rcSel').hidden = !sel.length; $('rcSelN').textContent = 'Seçilen ' + sel.length + ' tahsilat'; $('rcSelT').textContent = total(sel);
+    all.checked = sel.length > 0 && sel.length === shown.length; all.indeterminate = sel.length > 0 && sel.length < shown.length; all.disabled = !shown.length;
+  }
+  function list() {
+    var a = from.value, b = to.value, bad = a && b && a > b;
+    shown = [];
+    rows.forEach(function (r) {
+      var d = r.getAttribute('data-d'), ok = !bad && (a || b ? (!a || d >= a) && (!b || d <= b) : shown.length < LAST);
+      r.hidden = !ok; if (ok) shown.push(r); else box(r).checked = false;   // listeden cikan satirin secimi de kalkar: toplam yalniz gorunenlerden
+    });
+    $('rcRangeX').hidden = !(a || b);
+    $('rcPayNone').hidden = !rows.length || shown.length > 0;
+    $('rcPayNone').textContent = bad ? 'Başlangıç tarihi bitişten sonra olamaz. Tarihleri düzeltin.' : 'Bu tarih aralığında tahsilat yok.';
+    sums();
+  }
+  $('rcPays').addEventListener('click', function (e) { if (e.target.closest('.rc-pick')) e.stopPropagation(); }, true);   // kutuya tiklamak detay sayfasini acmaz
+  $('rcPays').addEventListener('change', sums);
+  all.addEventListener('change', function () { shown.forEach(function (r) { box(r).checked = all.checked; }); sums(); });
+  from.addEventListener('change', list); to.addEventListener('change', list);
+  $('rcRangeX').addEventListener('click', function () { from.value = to.value = ''; list(); from.focus(); });
+  list();
 })();
 </script>
 
